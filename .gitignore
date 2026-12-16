@@ -221,3 +221,54 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==================================================
+# CardPress-specific exclusions
+# ==================================================
+
+# Local user configuration
+categories.yaml
+cardpress.yaml
+printer-profiles.yaml
+settings.local.yaml
+
+# Private collections and user content
+/private/
+/collections/
+/decks/
+/imports/
+/exports/
+/backups/
+/output/
+/.cardpress/
+
+# Generated PDF files
+*.pdf
+
+# Allow approved public example PDFs
+!/examples/sample-cards.pdf
+!/docs/pdf/printer-calibration-letter.pdf
+
+# Local database and application state
+registry.json
+print-history.json
+*.sqlite
+*.sqlite3
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.swp
+*~
+
+# Local archives
+*.zip
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local IDE settings
+.vscode/
+.idea/
