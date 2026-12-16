@@ -1,0 +1,13 @@
+categories:
+  SCI:
+    name: Science
+    color: '#4472C4'
+  ELE:
+    name: Electronics
+    color: '#548235'
+  GEO:
+    name: Geography
+    color: '#BF9000'
+  VOC:
+    name: Vocabulary
+    color: '#C65911'
