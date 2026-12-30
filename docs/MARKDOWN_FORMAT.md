@@ -92,9 +92,9 @@ separator after the final card is recommended.
 | Field | Required | Status |
 |---|---|---|
 | Card identifier | Yes, after registration | Prototype |
-| Category | Yes | Prototype |
+| Category | Recommended; inferred from ID prefix if omitted | Prototype |
 | Subcategory | No | Prototype |
-| Revision | Recommended | Prototype |
+| Revision | No; defaults to 1 | Prototype |
 | Question | Yes | Prototype |
 | Alternatives | No | Prototype |
 | Answer | Yes | Prototype |
@@ -111,6 +111,15 @@ separator after the final card is recommended.
 
 Optional metadata should not be required for simple
 flashcard collections.
+
+The initial prototype rejects unsupported metadata fields.
+
+Only Category, Subcategory, and Revision metadata should
+be included when creating prototype-compatible cards.
+
+Although Category can be inferred from the identifier
+prefix, explicitly including it is recommended for
+human readability and future interoperability.
 
 ## Card Identifiers
 
@@ -140,9 +149,19 @@ when:
 
 Previously assigned identifiers should not be reused.
 
-The identifier prefix represents the original registration
-namespace. It may not necessarily represent the current
-category after a card is reassigned.
+The long-term design treats the identifier prefix as the
+original registration namespace rather than the authoritative
+current category.
+
+The initial prototype still resolves categories using the
+identifier prefix and requires any explicit Category field
+to match the configured category name.
+
+Changing a card's category without changing its permanent
+identifier is a planned enhancement.
+
+Users should not renumber existing cards merely to change
+their classification.
 
 ## Creating Cards Without Identifiers
 
@@ -556,10 +575,15 @@ For maximum compatibility, use:
 - Hyphen-prefixed answer bullets.
 - Hyphen-prefixed alternative questions.
 - Horizontal separators.
+- Basic inline bold and italic formatting.
+
+Examples of supported inline formatting:
+
+    **Important terminology**
+    *Emphasized text*
 
 Advanced formatting may be supported in future releases:
 
-- Rich text emphasis.
 - Nested lists.
 - Tables.
 - Code blocks.
@@ -567,9 +591,13 @@ Advanced formatting may be supported in future releases:
 - Images and diagrams.
 - Hyperlinks.
 - External resource references.
+- Additional text formatting.
 
 Do not assume that formatting supported by a general
 Markdown viewer is supported by the CardPress PDF renderer.
+
+When creating cards, prioritize readability and portability
+over elaborate formatting.
 
 ## Revision Tracking
 
@@ -851,8 +879,25 @@ New Card with the assigned identifier and include:
 
 Revision: 1
 
-Omit optional metadata that is unsupported by the
-requested CardPress version.
+For initial prototype compatibility, include only
+the following metadata fields:
+
+- Category
+- Subcategory
+- Revision
+
+Do not include Tags, Created, Modified, Author, Source,
+Source URL, License, External ID, Difficulty, Status,
+or other extended metadata unless the requested
+CardPress version supports those fields.
+
+When attribution is required but unsupported by the
+requested version, provide it separately in an
+accompanying collection README or attribution document.
+
+Use only basic inline bold and italic formatting.
+Avoid tables, nested lists, images, and code blocks
+within individual cards.
 
 Separate consecutive cards with three hyphens on
 their own line.
