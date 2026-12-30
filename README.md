@@ -1,5 +1,7 @@
 # CardPress
 
+[![CardPress Tests](https://github.com/ericburnsonline/cardpress/actions/workflows/tests.yml/badge.svg)](https://github.com/ericburnsonline/cardpress/actions/workflows/tests.yml)
+
 **From Markdown to physical flashcards.**
 
 CardPress is an open-source, local-first flashcard publishing
