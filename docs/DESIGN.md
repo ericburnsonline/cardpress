@@ -1088,15 +1088,15 @@ functionality becomes a development priority.
 
 ## Related Documentation
 
-- ../README.md
-- ../ROADMAP.md
-- ../CHANGELOG.md
-- ../CONTRIBUTING.md
-- MARKDOWN_FORMAT.md
-- PRINTING.md
-- PRINTER_CALIBRATION.md
-- PRIVACY.md
-- TESTING.md
+- [Project overview](../README.md)
+- [Development roadmap](../ROADMAP.md)
+- [Changelog](../CHANGELOG.md)
+- [Contribution guidelines](../CONTRIBUTING.md)
+- [Markdown content format](MARKDOWN_FORMAT.md)
+- [Prototype usage guide](PROTOTYPE_USAGE.md)
+- [Printing guide](PRINTING.md)
+- [Printer calibration guide](PRINTER_CALIBRATION.md)
+- [Testing guide](TESTING.md)
 
 This document should evolve alongside the application.
 
